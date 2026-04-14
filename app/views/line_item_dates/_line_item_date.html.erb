@@ -5,6 +5,17 @@
         <h2 class="line-item-date__title">
           <%= l(line_item_date.date, format: :long) %>
         </h2>
+        <div class="line-item-date__actions">
+          <%= button_to "Delete",
+                        [quote, line_item_date],
+                        method: :delete,
+                        form: { data: { turbo_confirm: "Are you sure?" } },
+                        class: "btn btn--light" %>
+          <%= link_to "Edit",
+                      [:edit, quote, line_item_date],
+                      data: { turbo_frame: dom_id(line_item_date, :edit) },
+                      class: "btn btn--light" %>
+        </div>
       </div>
     <% end %>
     <div class="line-item-date__body">

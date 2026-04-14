@@ -29,7 +29,7 @@ class LineItemSystemTest < ApplicationSystemTestCase
     assert_selector "h1", text: "First quote"
     assert_text "Animation"
     assert_text number_to_currency(1234)
-    
+
     assert_text number_to_currency(@quote.total_price)
   end
 
